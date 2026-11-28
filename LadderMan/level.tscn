@@ -13,6 +13,8 @@
 [ext_resource type="PackedScene" path="res://ladders/grenade_ladder.tscn" id="15_gren"]
 [ext_resource type="PackedScene" path="res://level_objects/rope_pivot.tscn" id="17_pivot"]
 [ext_resource type="Script" uid="uid://bbby1v2qou645" path="res://ladders/ladder_inventory.gd" id="18_inv"]
+[ext_resource type="PackedScene" path="res://ladders/boomerang_ladder.tscn" id="19_boom"]
+[ext_resource type="PackedScene" path="res://ladders/double_jump_ladder.tscn" id="20_djump"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u3gug"]
 size = Vector2(60, 54)
@@ -39,7 +41,8 @@ shape = SubResource("RectangleShape2D_u3gug")
 
 [node name="LadderInventory" type="Node" parent="CharacterBody2D" unique_id=164340371]
 script = ExtResource("18_inv")
-loadout = Array[PackedScene]([ExtResource("8_ext"), ExtResource("9_bnc"), ExtResource("10_spd"), ExtResource("13_rope"), ExtResource("15_gren")])
+loadout = Array[PackedScene]([ExtResource("8_ext"), ExtResource("9_bnc"), ExtResource("10_spd"), ExtResource("13_rope"), ExtResource("15_gren"), ExtResource("19_boom")])
+double_jump_scene = ExtResource("20_djump")
 
 [node name="Overlay" type="TileMapLayer" parent="." unique_id=752266246]
 tile_map_data = PackedByteArray("AAD+/wEACgAAAAAAAAD//wEACgAAAAAAAAAAAAEACgAAAAAAAAABAAEACgAAAAAAAAACAAEACgAAAAAAAAADAAEACgAAAAAAAAAEAAEACgAAAAAAAAAFAAEACgAAAAAAAAAGAAEACgAAAAAAAAAHAAEACgAAAAAAAAAIAAEACgAAAAAAAAAJAAEACgAAAAAAAAAKAAEACgAAAAAAAAALAAEACgAAAAAAAAAMAAEACgAAAAAAAAASAAEACgAAAAAAAAATAAEACgAAAAAAAAAUAAEACgAAAAAAAAAVAAEACgAAAAAAAAAWAAEACgAAAAAAAAAXAAEACgAAAAAAAAAYAAEACgAAAAAAAAAZAAEACgAAAAAAAAAaAAEACgAAAAAAAAAbAAEACgAAAAAAAAAcAAEACgAAAAAAAAAdAAEACgAAAAAAAAA=")

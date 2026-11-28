@@ -9,6 +9,8 @@ signal selection_changed(index: int)
 
 ## Ladder scenes this player can use, in HUD order.
 @export var loadout: Array[PackedScene] = []
+## Always-equipped double jump ladder (no hotbar slot). Leave empty to disable double jumping.
+@export var double_jump_scene: PackedScene
 ## Max gap in pixels between the player and a placed ladder for the pickup key to remove it.
 @export var pickup_radius := 96.0
 
@@ -19,6 +21,7 @@ var _prototypes: Array[Ladder] = []  ## one un-placed instance per slot: config 
 var _active := {}     ## slot -> Array[Ladder] placed in the level, oldest first
 var _uses_left := {}  ## slot -> uses remaining (only ladders with max_uses >= 0)
 var _held: Ladder     ## ladder receiving use_held() while the use button is down
+var _double_jump: DoubleJumpLadder
 
 
 func _ready() -> void:
@@ -29,6 +32,7 @@ func _ready() -> void:
 		proto.slot_index = i
 		_prototypes.append(proto)
 	refill_uses()
+	_equip_double_jump()
 
 
 func _notification(what: int) -> void:
@@ -38,6 +42,9 @@ func _notification(what: int) -> void:
 
 
 func update(input: PlayerInput, delta: float) -> void:
+	if _double_jump:
+		_double_jump.update_charge(_player)
+
 	if loadout.is_empty():
 		return
 	if input.next_pressed:
@@ -117,6 +124,28 @@ func refill_uses() -> void:
 	for i in _prototypes.size():
 		if _prototypes[i].max_uses >= 0:
 			_uses_left[i] = _prototypes[i].max_uses
+
+
+## The always-equipped double jump ladder, or null if none is set.
+func get_double_jump() -> DoubleJumpLadder:
+	return _double_jump
+
+
+## Jump was pressed in mid-air: double jumps if the ladder is charged. Returns true if it did.
+func try_air_jump() -> bool:
+	return _double_jump != null and _double_jump.try_air_jump(_player)
+
+
+func _equip_double_jump() -> void:
+	if double_jump_scene == null:
+		return
+	_double_jump = double_jump_scene.instantiate() as DoubleJumpLadder
+	if _double_jump == null:
+		push_error("LadderInventory: %s is not a DoubleJumpLadder scene" % double_jump_scene.resource_path)
+		return
+	_double_jump.player = _player
+	_double_jump.top_level = true  # lives in world space, not attached to the player
+	add_child(_double_jump)
 
 
 func _use_selected() -> Ladder:

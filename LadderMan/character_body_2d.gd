@@ -16,7 +16,7 @@ const ACCELERATION = 2000.0
 const DECELERATION = 3000.0
 const AIR_ACCELERATION = 1200.0
 const AIR_DRAG = 150.0
-const JUMP_VELOCITY = -400.0
+const JUMP_VELOCITY = -500.0
 const CLIMB_SPEED = 260.0
 ## Fall below this y and you respawn at the start position.
 const RESPAWN_Y = 2000.0
@@ -94,8 +94,11 @@ func _move(delta: float) -> void:
 	if not grounded:
 		velocity += get_gravity() * delta
 
-	if input.jump_pressed and grounded:
-		velocity.y = minf(velocity.y, JUMP_VELOCITY)
+	if input.jump_pressed:
+		if grounded:
+			velocity.y = minf(velocity.y, JUMP_VELOCITY)
+		else:
+			inventory.try_air_jump()
 
 	var direction := input.move.x
 	if direction and not mouse_aim:

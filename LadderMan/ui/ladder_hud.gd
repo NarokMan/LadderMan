@@ -8,6 +8,8 @@ extends CanvasLayer
 const SLOT_SIZE := 56.0
 const SELECTED_SIZE := 84.0
 const GAP := 8.0
+## Size of the double jump ladder icon left of the bar.
+const DOUBLE_JUMP_SIZE := 44.0
 const PADDING := 10.0
 const BOTTOM_MARGIN := 16.0
 const BACKGROUND := Color(0, 0, 0, 0.55)
@@ -91,6 +93,7 @@ func draw_bar(ci: Control) -> void:
 	if _player == null or _slots.is_empty():
 		return
 	ci.draw_rect(_panel, BACKGROUND)
+	_draw_double_jump(ci)
 	# Selected ladder's name above the bar.
 	var proto := _inventory.get_prototype(_selected)
 	var font := ThemeDB.fallback_font
@@ -99,9 +102,22 @@ func draw_bar(ci: Control) -> void:
 	ci.draw_string_outline(font, pos, text, HORIZONTAL_ALIGNMENT_CENTER, _panel.size.x, 20, 6, Color.BLACK)
 	ci.draw_string(font, pos, text, HORIZONTAL_ALIGNMENT_CENTER, _panel.size.x, 20, proto.hud_color.lightened(0.3))
 	# Small controls reminder in the top-left corner.
-	var hint := "Q/E, 1-%d or scroll: switch    F / click: use (hold: extend / big throw)    R: pick up\nW/S: climb    A/D: walk / pump swing    Space: jump / let go    Mouse: aim" % _slots.size()
+	var hint := "Q/E, 1-%d or scroll: switch    F / click: use (hold: extend / big throw)    R: pick up\nW/S: climb    A/D: walk / pump swing    Space: jump / let go (in air: double jump)    Mouse: aim" % _slots.size()
 	ci.draw_multiline_string_outline(font, Vector2(16, 28), hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, -1, 4, Color.BLACK)
 	ci.draw_multiline_string(font, Vector2(16, 28), hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, -1, Color(1, 1, 1, 0.7))
+
+
+## Always-equipped double jump ladder: small icon to the left of the hotbar, dimmed while used up.
+func _draw_double_jump(ci: Control) -> void:
+	var dj := _inventory.get_double_jump()
+	if dj == null:
+		return
+	var rect := Rect2(_panel.position.x - GAP - DOUBLE_JUMP_SIZE, _panel.end.y - PADDING - DOUBLE_JUMP_SIZE, DOUBLE_JUMP_SIZE, DOUBLE_JUMP_SIZE)
+	ci.draw_rect(rect.grow(PADDING / 2.0), BACKGROUND)
+	dj.draw_hud_icon(ci, rect.grow(-DOUBLE_JUMP_SIZE * 0.1))
+	ci.draw_set_transform_matrix(Transform2D.IDENTITY)
+	if not dj.is_ready():
+		ci.draw_rect(rect.grow(PADDING / 2.0), Color(0, 0, 0, 0.6))
 
 
 func draw_slot(ci: Control, i: int) -> void:
