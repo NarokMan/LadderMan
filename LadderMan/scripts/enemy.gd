@@ -8,6 +8,7 @@ signal defeated(reward: int)
 @export var speed: float = 100.0
 @export var detection_range: float = 300.0
 @export var reward: int = 10
+var post: Vector2
 var health: int
 var facing: float = -1.0
 var state: String = "PATROL"
@@ -21,9 +22,12 @@ var sight: RayCast2D
 var pulse: float = 0.0
 
 func _ready() -> void:
+	post = global_position
 	add_to_group("enemies")
 	health = max_health
-	collision_layer = 4
+	if sprite:
+		sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	collision_layer = 8
 	collision_mask = 1
 	var shape := CollisionShape2D.new()
 	var rect := RectangleShape2D.new()
@@ -96,10 +100,18 @@ func _physics_process(delta: float) -> void:
 		var d: Vector2 = target.global_position - global_position
 		if absf(d.x) < (40 if kind == 3 else 30) and absf(d.y) < 40:
 			target.take_damage(1, global_position)
-	if global_position.y > 1100:
-		queue_free()
+	# Hoppers that overshoot a ledge return to their own post, not a lower checkpoint.
+	if global_position.y > post.y + 100.0:
+		global_position = post
+		velocity = Vector2.ZERO
+		facing *= -1.0
+		state = "PATROL"
+		cooldown = 1.0
 	if sprite != null:
 		sprite.flip_h = facing > 0
+		sprite.position.y = -2.5*absf(sin(age*10.0)) if absf(velocity.x)>15 and is_on_floor() else 0.0
+		sprite.rotation = sin(age*10.0)*0.045 if absf(velocity.x)>15 and is_on_floor() else 0.0
+		sprite.modulate = Color(1.0, 0.6, 0.48) if flash > 0.0 else Color.WHITE
 	queue_redraw()
 
 func stomp() -> void:
@@ -125,14 +137,14 @@ func take_damage(amount: int, _source: Vector2) -> void:
 func _draw() -> void:
 	# Health bar background.
 	draw_rect(
-		Rect2(-25, -52, 50, 5),
+		Rect2(-19, -36, 38, 4),
 		Color("343848")
 	)
 
 	# Remaining health.
 	var health_ratio := maxf(0.0, float(health) / max_health)
 	draw_rect(
-		Rect2(-25, -52, 50 * health_ratio, 5),
+		Rect2(-19, -36, 38 * health_ratio, 4),
 		Color("7bd6a5")
 	)
 
@@ -140,7 +152,7 @@ func _draw() -> void:
 	if state == "WARN":
 		draw_string(
 			ThemeDB.fallback_font,
-			Vector2(-5, -60),
+			Vector2(-5, -41),
 			"!",
 			HORIZONTAL_ALIGNMENT_LEFT,
 			-1,
