@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cwu4scbly8axx"
-path="res://.godot/imported/ladderManHead.png-ae24deb1726fd0658ccd6e3cd3341fc8.ctex"
+uid="uid://miwhnmyxmd2k"
+path="res://.godot/imported/ladderManHead.png-e30137f978fc1693bd21a50fdaf097a4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ladderManHead.png"
-dest_files=["res://.godot/imported/ladderManHead.png-ae24deb1726fd0658ccd6e3cd3341fc8.ctex"]
+source_file="res://assets/LadderMan/ladderManHead.png"
+dest_files=["res://.godot/imported/ladderManHead.png-e30137f978fc1693bd21a50fdaf097a4.ctex"]
 
 [params]
 

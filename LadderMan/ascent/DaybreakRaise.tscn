@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://lkk4m0drpktp"]
 
+[ext_resource type="Texture2D" uid="uid://lkhuxn56n2es" path="res://assets/LadderMan/ladderman.png" id="10_5dbdv"]
 [ext_resource type="Script" uid="uid://c47hohfhwdx0w" path="res://ascent/shaft_art.gd" id="bg"]
 [ext_resource type="PackedScene" path="res://ladders/boomerang_ladder.tscn" id="boomerang"]
-[ext_resource type="PackedScene" path="res://boss_shaft/IronOveralls.tscn" id="boss"]
+[ext_resource type="PackedScene" path="res://boss/IronOveralls.tscn" id="boss"]
 [ext_resource type="PackedScene" path="res://ladders/bouncy_ladder.tscn" id="bouncy"]
 [ext_resource type="PackedScene" path="res://ladders/double_jump_ladder.tscn" id="double_jump"]
 [ext_resource type="PackedScene" path="res://ladders/extension_ladder.tscn" id="extension"]
@@ -12,7 +13,6 @@
 [ext_resource type="PackedScene" uid="uid://csmdk26qe3ryx" path="res://scenes/enemies/TestEnemy3.tscn" id="foe3"]
 [ext_resource type="Script" uid="uid://buot3jqeqbini" path="res://ascent/gate.gd" id="gate"]
 [ext_resource type="PackedScene" path="res://ladders/grenade_ladder.tscn" id="grenade"]
-[ext_resource type="Texture2D" uid="uid://cwu4scbly8axx" path="res://assets/ladderManHead.png" id="helmet"]
 [ext_resource type="Script" uid="uid://dfv71lftg42ba" path="res://ui/ladder_hud.gd" id="hotbar"]
 [ext_resource type="Script" uid="uid://bbby1v2qou645" path="res://ladders/ladder_inventory.gd" id="inventory"]
 [ext_resource type="Script" uid="uid://b7rm73sbrk6e5" path="res://ascent/raise.gd" id="level"]
@@ -203,10 +203,10 @@ script = ExtResource("miner")
 
 [node name="Sprite2D" type="Sprite2D" parent="Miner" unique_id=1081956978]
 texture_filter = 1
-scale = Vector2(0.0967742, 0.0967742)
-texture = ExtResource("helmet")
+scale = Vector2(0.06, 0.06)
+texture = ExtResource("10_5dbdv")
 region_enabled = true
-region_rect = Rect2(713, 620, 620, 558)
+region_rect = Rect2(575, 572, 1347, 902)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Miner" unique_id=384975515]
 shape = SubResource("MinerBox")
