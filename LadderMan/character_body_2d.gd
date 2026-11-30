@@ -25,7 +25,7 @@ const RESPAWN_Y = 2000.0
 
 ## Face toward the mouse. If off, faces the walking direction.
 @export var mouse_aim := true
-@export var art_faces_left := true
+@export var art_faces_left := false
 
 ## 1 = facing right, -1 = facing left. Ladders are placed in this direction.
 var facing := 1.0

@@ -3,6 +3,7 @@ extends CanvasLayer
 ## Each ladder draws its own icon (see Ladder.draw_hud_icon).
 
 @export var player_path: NodePath
+@export var show_controls_hint := true
 
 ## Slot sizes in pixels.
 const SLOT_SIZE := 56.0
@@ -101,6 +102,8 @@ func draw_bar(ci: Control) -> void:
 	var pos := Vector2(_panel.position.x, _panel.position.y - 12.0)
 	ci.draw_string_outline(font, pos, text, HORIZONTAL_ALIGNMENT_CENTER, _panel.size.x, 20, 6, Color.BLACK)
 	ci.draw_string(font, pos, text, HORIZONTAL_ALIGNMENT_CENTER, _panel.size.x, 20, proto.hud_color.lightened(0.3))
+	if not show_controls_hint:
+		return
 	# Small controls reminder in the top-left corner.
 	var hint := "Q/E, 1-%d or scroll: switch    F / click: use (hold: extend / big throw)    R: pick up\nW/S: climb    A/D: walk / pump swing    Space: jump / let go (in air: double jump)    Mouse: aim" % _slots.size()
 	ci.draw_multiline_string_outline(font, Vector2(16, 28), hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, -1, 4, Color.BLACK)

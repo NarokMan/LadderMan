@@ -1,0 +1,336 @@
+[gd_scene format=3 uid="uid://lkk4m0drpktp"]
+
+[ext_resource type="Texture2D" uid="uid://lkhuxn56n2es" path="res://assets/LadderMan/ladderman.png" id="10_5dbdv"]
+[ext_resource type="Script" uid="uid://c47hohfhwdx0w" path="res://ascent/shaft_art.gd" id="bg"]
+[ext_resource type="PackedScene" path="res://ladders/boomerang_ladder.tscn" id="boomerang"]
+[ext_resource type="PackedScene" path="res://boss/IronOveralls.tscn" id="boss"]
+[ext_resource type="PackedScene" path="res://ladders/bouncy_ladder.tscn" id="bouncy"]
+[ext_resource type="PackedScene" path="res://ladders/double_jump_ladder.tscn" id="double_jump"]
+[ext_resource type="PackedScene" path="res://ladders/extension_ladder.tscn" id="extension"]
+[ext_resource type="PackedScene" path="res://ascent/Catwalk.tscn" id="floor"]
+[ext_resource type="PackedScene" uid="uid://c3al0qgybrahq" path="res://scenes/enemies/TestEnemy1.tscn" id="foe1"]
+[ext_resource type="PackedScene" uid="uid://dux6d3ghdnx8w" path="res://scenes/enemies/TestEnemy2.tscn" id="foe2"]
+[ext_resource type="PackedScene" uid="uid://csmdk26qe3ryx" path="res://scenes/enemies/TestEnemy3.tscn" id="foe3"]
+[ext_resource type="Script" uid="uid://buot3jqeqbini" path="res://ascent/gate.gd" id="gate"]
+[ext_resource type="PackedScene" path="res://ladders/grenade_ladder.tscn" id="grenade"]
+[ext_resource type="Script" uid="uid://dfv71lftg42ba" path="res://ui/ladder_hud.gd" id="hotbar"]
+[ext_resource type="Script" uid="uid://bbby1v2qou645" path="res://ladders/ladder_inventory.gd" id="inventory"]
+[ext_resource type="Script" uid="uid://b7rm73sbrk6e5" path="res://ascent/raise.gd" id="level"]
+[ext_resource type="Script" uid="uid://krkixfdtpban" path="res://ascent/marker.gd" id="lift"]
+[ext_resource type="Script" uid="uid://uxtj6re1dmn1" path="res://ascent/miner.gd" id="miner"]
+[ext_resource type="PackedScene" path="res://level_objects/rope_pivot.tscn" id="pivot"]
+[ext_resource type="PackedScene" path="res://ladders/rope_ladder.tscn" id="rope"]
+[ext_resource type="Script" uid="uid://d1atf6usxewqx" path="res://ascent/seam.gd" id="seam"]
+[ext_resource type="PackedScene" path="res://ladders/speed_ladder.tscn" id="speed"]
+[ext_resource type="Script" uid="uid://so5wiyhta3u8" path="res://ascent/claim_tag.gd" id="tag"]
+[ext_resource type="TileSet" uid="uid://dlsypkwalqeg7" path="res://assets/Ground/Ground_Set.tres" id="tiles"]
+[ext_resource type="Script" uid="uid://bab51261r7bx2" path="res://ascent/hud.gd" id="ui"]
+
+[sub_resource type="RectangleShape2D" id="WorldWall"]
+size = Vector2(32, 3700)
+
+[sub_resource type="RectangleShape2D" id="GateBox"]
+size = Vector2(20, 315)
+
+[sub_resource type="RectangleShape2D" id="MinerBox"]
+size = Vector2(60, 54)
+
+[sub_resource type="StyleBoxFlat" id="VitalsPanel"]
+content_margin_left = 13.0
+content_margin_top = 7.0
+content_margin_right = 13.0
+content_margin_bottom = 11.0
+bg_color = Color(0.075, 0.09, 0.095, 0.88)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="HealthTrack"]
+bg_color = Color(0.27, 0.32, 0.31, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="HealthFill"]
+bg_color = Color(0.53, 0.85, 0.67, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[node name="DaybreakRaise" type="Node2D" unique_id=1797943613]
+script = ExtResource("level")
+
+[node name="MineBackdrop" type="Node2D" parent="." unique_id=320135210]
+z_index = -8
+script = ExtResource("bg")
+
+[node name="Platforms" type="Node2D" parent="." unique_id=1439419733]
+
+[node name="Platform1" parent="Platforms" unique_id=1574754820 instance=ExtResource("floor")]
+position = Vector2(60, 100)
+width = 1020
+
+[node name="Platform2" parent="Platforms" unique_id=1880508641 instance=ExtResource("floor")]
+position = Vector2(610, -36)
+width = 410
+
+[node name="Platform3" parent="Platforms" unique_id=1360043228 instance=ExtResource("floor")]
+position = Vector2(450, -164)
+width = 275
+style = 1
+
+[node name="Platform4" parent="Platforms" unique_id=1174508068 instance=ExtResource("floor")]
+position = Vector2(160, -290)
+width = 325
+
+[node name="Platform5" parent="Platforms" unique_id=950455408 instance=ExtResource("floor")]
+position = Vector2(315, -414)
+width = 465
+style = 2
+
+[node name="Platform6" parent="Platforms" unique_id=578198010 instance=ExtResource("floor")]
+position = Vector2(730, -736)
+width = 375
+
+[node name="Platform7" parent="Platforms" unique_id=1222269833 instance=ExtResource("floor")]
+position = Vector2(435, -856)
+width = 350
+style = 1
+
+[node name="Platform8" parent="Platforms" unique_id=816796350 instance=ExtResource("floor")]
+position = Vector2(170, -982)
+width = 320
+
+[node name="Platform9" parent="Platforms" unique_id=2140068677 instance=ExtResource("floor")]
+position = Vector2(365, -1112)
+width = 495
+style = 2
+
+[node name="Platform10" parent="Platforms" unique_id=1322052267 instance=ExtResource("floor")]
+position = Vector2(770, -1260)
+width = 335
+style = 1
+
+[node name="Platform11" parent="Platforms" unique_id=1834969571 instance=ExtResource("floor")]
+position = Vector2(545, -1382)
+width = 275
+
+[node name="Platform12" parent="Platforms" unique_id=995678869 instance=ExtResource("floor")]
+position = Vector2(290, -1508)
+width = 330
+style = 1
+
+[node name="Platform13" parent="Platforms" unique_id=436781285 instance=ExtResource("floor")]
+position = Vector2(120, -1644)
+width = 310
+style = 2
+
+[node name="Platform14" parent="Platforms" unique_id=1202696517 instance=ExtResource("floor")]
+position = Vector2(420, -1956)
+width = 810
+style = 3
+
+[node name="Platform15" parent="Platforms" unique_id=1801743653 instance=ExtResource("floor")]
+position = Vector2(884, -382)
+width = 302
+
+[node name="Platform16" parent="Platforms" unique_id=1780367194 instance=ExtResource("floor")]
+position = Vector2(69, -1240)
+width = 172
+
+[node name="Platform17" parent="Platforms" unique_id=2085072218 instance=ExtResource("floor")]
+position = Vector2(972, -1560)
+width = 215
+
+[node name="LooseOre" type="TileMapLayer" parent="." unique_id=1788794939]
+texture_filter = 1
+position = Vector2(1052, -510)
+tile_map_data = PackedByteArray(0, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 9, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 7, 0, 0, 0, 0, 0, 0, 0)
+tile_set = ExtResource("tiles")
+script = ExtResource("seam")
+
+[node name="Bounds" type="StaticBody2D" parent="." unique_id=1984303531]
+collision_mask = 0
+
+[node name="West" type="CollisionShape2D" parent="Bounds" unique_id=2062283543]
+position = Vector2(-6, -1050)
+shape = SubResource("WorldWall")
+
+[node name="East" type="CollisionShape2D" parent="Bounds" unique_id=1774828116]
+position = Vector2(1246, -1050)
+shape = SubResource("WorldWall")
+
+[node name="SurfaceLift" type="Node2D" parent="." unique_id=1383337957]
+z_index = -1
+position = Vector2(1164, -1956)
+script = ExtResource("lift")
+
+[node name="Hooks" type="Node2D" parent="." unique_id=689210853]
+
+[node name="Ring1" parent="Hooks" unique_id=1533234107 instance=ExtResource("pivot")]
+position = Vector2(710, -666)
+
+[node name="Ring2" parent="Hooks" unique_id=1884763 instance=ExtResource("pivot")]
+position = Vector2(451, -1197)
+
+[node name="Ring3" parent="Hooks" unique_id=666255809 instance=ExtResource("pivot")]
+position = Vector2(809, -1348)
+
+[node name="Ring4" parent="Hooks" unique_id=1819912110 instance=ExtResource("pivot")]
+position = Vector2(439, -1908)
+
+[node name="Ring5" parent="Hooks" unique_id=634580714 instance=ExtResource("pivot")]
+position = Vector2(245, -1286)
+
+[node name="ArenaGate" type="StaticBody2D" parent="." unique_id=1454611083]
+position = Vector2(577, -1956)
+collision_mask = 0
+script = ExtResource("gate")
+
+[node name="GateShape" type="CollisionShape2D" parent="ArenaGate" unique_id=618212917]
+position = Vector2(0, -157.5)
+shape = SubResource("GateBox")
+disabled = true
+
+[node name="Miner" type="CharacterBody2D" parent="." unique_id=1567600501]
+z_index = 3
+position = Vector2(180, 71)
+collision_layer = 2
+script = ExtResource("miner")
+
+[node name="Sprite2D" type="Sprite2D" parent="Miner" unique_id=1081956978]
+texture_filter = 1
+scale = Vector2(0.06, 0.06)
+texture = ExtResource("10_5dbdv")
+region_enabled = true
+region_rect = Rect2(575, 572, 1347, 902)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Miner" unique_id=384975515]
+shape = SubResource("MinerBox")
+
+[node name="Camera2D" type="Camera2D" parent="Miner" unique_id=1183695175]
+position = Vector2(0, -70)
+limit_left = -30
+limit_top = -2462
+limit_right = 1290
+limit_bottom = 270
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0
+
+[node name="LadderInventory" type="Node" parent="Miner" unique_id=648146955]
+script = ExtResource("inventory")
+loadout = Array[PackedScene]([ExtResource("extension"), ExtResource("bouncy"), ExtResource("speed"), ExtResource("rope"), ExtResource("grenade"), ExtResource("boomerang")])
+double_jump_scene = ExtResource("double_jump")
+
+[node name="Enemies" type="Node2D" parent="." unique_id=526655430]
+z_index = 2
+
+[node name="Onward01" parent="Enemies" unique_id=249672029 instance=ExtResource("foe1")]
+position = Vector2(854, -62)
+
+[node name="Disco01" parent="Enemies" unique_id=431577464 instance=ExtResource("foe2")]
+position = Vector2(298, -316)
+
+[node name="Christmas01" parent="Enemies" unique_id=539576144 instance=ExtResource("foe3")]
+position = Vector2(980, -762)
+
+[node name="Onward02" parent="Enemies" unique_id=1337986622 instance=ExtResource("foe1")]
+position = Vector2(505, -882)
+
+[node name="Disco02" parent="Enemies" unique_id=331477164 instance=ExtResource("foe2")]
+position = Vector2(961, -1286)
+
+[node name="Christmas02" parent="Enemies" unique_id=950031229 instance=ExtResource("foe3")]
+position = Vector2(470, -1534)
+
+[node name="ClaimTags" type="Node2D" parent="." unique_id=1175277922]
+z_index = 2
+
+[node name="Tag1" type="Node2D" parent="ClaimTags" unique_id=711921521]
+position = Vector2(1081, -415)
+script = ExtResource("tag")
+seam_path = NodePath("../../LooseOre")
+
+[node name="Tag2" type="Node2D" parent="ClaimTags" unique_id=2107549607]
+position = Vector2(126, -1273)
+script = ExtResource("tag")
+number = 2
+
+[node name="Tag3" type="Node2D" parent="ClaimTags" unique_id=464760603]
+position = Vector2(1107, -1594)
+script = ExtResource("tag")
+number = 3
+
+[node name="IronOveralls" parent="." unique_id=2105507370 instance=ExtResource("boss")]
+z_index = 2
+position = Vector2(996, -1997)
+
+[node name="LadderHUD" type="CanvasLayer" parent="." unique_id=1443340471]
+layer = 5
+script = ExtResource("hotbar")
+player_path = NodePath("../Miner")
+show_controls_hint = false
+
+[node name="SurveyHUD" type="CanvasLayer" parent="." unique_id=2064867275]
+layer = 6
+
+[node name="Console" type="Control" parent="SurveyHUD" unique_id=1273437412]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("ui")
+
+[node name="Vitals" type="PanelContainer" parent="SurveyHUD/Console" unique_id=733946837]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 16.0
+offset_right = 214.0
+offset_bottom = 79.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("VitalsPanel")
+
+[node name="Stack" type="VBoxContainer" parent="SurveyHUD/Console/Vitals" unique_id=252903397]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="LevelName" type="Label" parent="SurveyHUD/Console/Vitals/Stack" unique_id=1409576118]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.93, 0.87, 1)
+theme_override_font_sizes/font_size = 22
+text = "Daybreak Raise"
+
+[node name="Health" type="ProgressBar" parent="SurveyHUD/Console/Vitals/Stack" unique_id=754558160]
+custom_minimum_size = Vector2(0, 9)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/background = SubResource("HealthTrack")
+theme_override_styles/fill = SubResource("HealthFill")
+max_value = 6.0
+value = 6.0
+show_percentage = false
+
+[node name="GuideKey" type="Label" parent="SurveyHUD/Console" unique_id=1650138027]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -121.0
+offset_top = -41.0
+offset_right = -18.0
+offset_bottom = -17.0
+theme_override_colors/font_color = Color(0.81, 0.82, 0.77, 1)
+theme_override_colors/font_outline_color = Color(0.09, 0.11, 0.12, 0.85)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 14
+text = "H  ·  Guide"
+horizontal_alignment = 2
+vertical_alignment = 1

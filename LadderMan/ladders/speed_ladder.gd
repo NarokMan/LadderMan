@@ -1,7 +1,7 @@
 class_name SpeedLadder
 extends Ladder
 ## A sports-style agility ladder laid flat on the ground, pointing the way the player faces.
-## Running over it gives a speed boost in the direction of the arrows.
+## Running over it gives a speed boost in the direction it was placed.
 
 ## Placeholder art.
 const RAIL_COLOR := Color(0.45, 0.28, 0.13)
@@ -14,7 +14,7 @@ const RUNG_SPACING := 24.0
 ## How long the boost lasts after leaving the ladder (seconds).
 @export var boost_duration := 1.2
 
-## 1 = arrows point right, -1 = arrows point left.
+## 1 = boost right, -1 = boost left.
 var direction := 1.0
 
 
@@ -59,28 +59,14 @@ func on_player_inside(p: Player, _delta: float) -> void:
 
 
 func _draw() -> void:
-	var rungs := _draw_flat_ladder(12.0)
-	# arrow between each pair of rungs.
-	for i in range(rungs.size() - 1):
-		var cx := (rungs[i] + rungs[i + 1]) / 2.0
-		var tip := Vector2(cx + direction * 5.0, -6.0)
-		draw_line(Vector2(cx - direction * 4.0, -11.0), tip, Color.WHITE, 2.5)
-		draw_line(Vector2(cx - direction * 4.0, -1.0), tip, Color.WHITE, 2.5)
-
-
-## Draws the ladder lying flat on the ground, centered on the origin.
-## Returns the x position of each rung.
-func _draw_flat_ladder(thickness: float) -> PackedFloat32Array:
 	var half := length / 2.0
-	var rungs := PackedFloat32Array()
 	var x := -half + RUNG_SPACING / 2.0
 	while x < half:
-		draw_line(Vector2(x, -thickness), Vector2(x, 0), hud_color, 5.0)
-		rungs.append(x)
+		var leading := absf(x-direction*half) < RUNG_SPACING
+		draw_line(Vector2(x,-12),Vector2(x,0),Color.WHITE if leading else hud_color,5.0)
 		x += RUNG_SPACING
-	draw_line(Vector2(-half, -thickness), Vector2(half, -thickness), RAIL_COLOR, 5.0)
-	draw_line(Vector2(-half, -2), Vector2(half, -2), RAIL_COLOR, 5.0)
-	return rungs
+	draw_line(Vector2(-half,-12),Vector2(half,-12),RAIL_COLOR,5)
+	draw_line(Vector2(-half,-2),Vector2(half,-2),RAIL_COLOR,5)
 
 
 func draw_hud_icon(ci: CanvasItem, rect: Rect2) -> void:

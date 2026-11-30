@@ -1,7 +1,7 @@
 class_name BoomerangLadder
 extends Ladder
 ## A ladder bent into a boomerang. Hold use and Ladder Man holds it up, aimed at the mouse. let go and he throws it.
-## (Enemies: tbd, it should hit them on the way out and back.)
+## A throw can hit each enemy once on each leg of its flight.
 
 const TEXTURE := preload("res://assets/Ladders/boomerangLadder.png")
 ## Visible art in the source image (see the PNG).
@@ -29,6 +29,8 @@ var state := State.HELD
 var _velocity := Vector2.ZERO
 var _t := 0.0
 var _spin := 0.0
+var _out_hits := {}
+var _return_hits := {}
 
 
 func _init() -> void:
@@ -60,6 +62,8 @@ func _physics_process(delta: float) -> void:
 	if not is_instance_valid(player):
 		queue_free()
 		return
+	var before := global_position
+	var leg := state
 	match state:
 		State.HELD:
 			_follow_hand()
@@ -70,6 +74,16 @@ func _physics_process(delta: float) -> void:
 		State.RETURNING:
 			rotation += _spin * delta
 			_fly_back(delta)
+	if leg != State.HELD and before.distance_squared_to(global_position) > 0.01:
+		var already := _out_hits if leg == State.OUT else _return_hits
+		for foe in get_tree().get_nodes_in_group("enemies"):
+			if foe.is_queued_for_deletion() or not foe.has_method("take_damage"):
+				continue
+			var id := foe.get_instance_id()
+			var nearest := Geometry2D.get_closest_point_to_segment(foe.global_position, before, global_position)
+			if not already.has(id) and nearest.distance_to(foe.global_position) <= 42.0:
+				already[id] = true
+				foe.take_damage(1, nearest)
 
 
 ## While held: sits just off the player toward the mouse.

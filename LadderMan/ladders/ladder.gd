@@ -16,7 +16,7 @@ extends Node2D
 ## Physics layer bits (match the names in Project Settings > Layer Names > 2D Physics).
 const WORLD_LAYER := 1    # layer 1: ground tiles, ladder tops you can stand on
 const PLAYER_LAYER := 2   # layer 2: the player
-const LADDER_LAYER := 3   # layer 3: ladder trigger areas
+const LADDER_LAYER := 4   # layer 3: ladder trigger areas
 
 # --- Config: subclasses set defaults in their own _init(); .tscn files can override ---
 ## Name shown in the HUD.

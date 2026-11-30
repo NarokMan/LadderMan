@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://be23fwefw4ev5"]
+
+[ext_resource type="Texture2D" uid="uid://dw0n3feepn6ct" path="res://MainMenu_NoLightning.png" id="1_0fbet"]
+[ext_resource type="Script" uid="uid://7v5bft6p1f7u" path="res://control.gd" id="1_qtu10"]
+[ext_resource type="FontFile" uid="uid://co6iam31l4ygi" path="res://level_objects/texgyredejavu-math.otf" id="3_qtu10"]
+
+[sub_resource type="Theme" id="Theme_62e2m"]
+default_font_size = 42
+
+[node name="main_menu" type="Control" unique_id=522999194]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_qtu10")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=548730729]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 653.0
+texture = ExtResource("1_0fbet")
+expand_mode = 1
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=921682429]
+
+[node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="." unique_id=1682188875]
+
+[node name="AudioStreamPlayer3" type="AudioStreamPlayer" parent="." unique_id=1246248504]
+
+[node name="Button" type="Button" parent="." unique_id=1386369819]
+layout_mode = 0
+offset_left = 257.0
+offset_top = 327.0
+offset_right = 905.0
+offset_bottom = 431.0
+theme = SubResource("Theme_62e2m")
+theme_override_colors/font_color = Color(0.56496245, 0.5649612, 0.5649617, 1)
+theme_override_colors/font_hover_color = Color(0.95, 0.95, 0.95, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_qtu10")
+theme_override_font_sizes/font_size = 70
+text = "BEGIN THE END"
+flat = true
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

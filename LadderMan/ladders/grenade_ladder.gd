@@ -2,7 +2,7 @@ class_name GrenadeLadder
 extends Ladder
 ## The rungs are dynamite. Tapping use pulls one rung off and throw it toward the mouse.
 ## Hold use (until the ladder over his head starts flashing) to throw the whole ladder as one big bomb.
-## Explosions kill enemies(eventually), break tiles marked "breakable" in the TileSet, and knock Ladder Man
+## Explosions damage nearby enemies, break tiles marked "breakable" in the TileSet, and knock Ladder Man
 ## around (blast jumping works). Rungs refill on respawn.
 
 
@@ -121,6 +121,9 @@ func _fly(delta: float) -> void:
 func _explode() -> void:
 	state = State.EXPLODING
 	rotation = 0.0
+	for foe in get_tree().get_nodes_in_group("enemies"):
+		if not foe.is_queued_for_deletion() and foe.has_method("take_damage") and global_position.distance_to(foe.global_position) <= _radius:
+			foe.take_damage(2 if rung_count == 1 else 4, global_position)
 	TileBreaker.break_around(get_tree(), global_position, _radius)
 	if is_instance_valid(player):
 		var offset := player.global_position - global_position
